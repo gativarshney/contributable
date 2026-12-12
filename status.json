@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "generatedAt": "2026-12-12T09:55:09.977Z",
+  "universe": 1596,
+  "indexed": 1593,
+  "fresh2d": 1590,
+  "fresh7d": 1591,
+  "oldestUpdatedAt": "2026-11-01T13:09:48.314Z",
+  "lastRun": {
+    "startedAt": "2026-12-12T09:54:59.043Z",
+    "finishedAt": "2026-12-12T09:55:09.977Z",
+    "refreshed": 8,
+    "failed": 0,
+    "pointsSpent": 33,
+    "stoppedBy": "done"
+  },
+  "failures": [
+    {
+      "id": "openclimatefix/quartz-api",
+      "reason": "not-found",
+      "at": "2026-11-29T20:53:03.834Z"
+    }
+  ]
+}
