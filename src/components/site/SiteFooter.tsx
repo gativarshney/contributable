@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { GsocMark } from "@/components/data/GsocMark";
 import { REPO_URL } from "@/lib/site";
+import { getSponsor } from "@/lib/sponsor";
+import { Heart } from "./Heart";
 import { Logo } from "./Logo";
 import { Star } from "./StarNudge";
 
@@ -65,6 +67,17 @@ const COLUMNS: { title: string; links: [label: string, href: string][] }[] = [
 ];
 
 export function SiteFooter() {
+  const sponsor = getSponsor() !== null;
+  const columns = sponsor
+    ? COLUMNS.map((column) =>
+        column.title === "Project"
+          ? {
+              ...column,
+              links: [...column.links, ["Sponsor", "/sponsor"] as [string, string]],
+            }
+          : column,
+      )
+    : COLUMNS;
   return (
     <footer className="border-hair border-t">
       <div className="shell py-10 md:py-12">
@@ -140,12 +153,21 @@ export function SiteFooter() {
               <Star className="text-accent size-4" />
               Star on GitHub
             </a>
+            {sponsor ? (
+              <Link
+                href="/sponsor"
+                className="sponsor-pill mt-5 ml-2 inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors"
+              >
+                <Heart beat className="size-4" />
+                Sponsor
+              </Link>
+            ) : null}
           </div>
           <nav
             aria-label="Footer"
             className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4"
           >
-            {COLUMNS.map((column) => (
+            {columns.map((column) => (
               <div key={column.title}>
                 <h2 className="eyebrow">{column.title}</h2>
                 <ul className="mt-3 space-y-0.5">

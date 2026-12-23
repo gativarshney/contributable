@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getIndex } from "@/lib/data";
 import { GSOC_ORGS } from "@/lib/gsoc/orgs";
+import { getSponsor } from "@/lib/sponsor";
 
 export const revalidate = 3600;
 
@@ -23,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const index = await getIndex();
   return [
     ...STATIC.map((path) => ({ url: path || "/" })),
+    ...(getSponsor() ? [{ url: "/sponsor" }] : []),
     ...GSOC_ORGS.map((org) => ({ url: `/gsoc/${org.slug}` })),
     ...index.rows.map((row) => ({ url: `/repo/${row.id}`, lastModified: row.updatedAt })),
   ].map((entry) => ({ ...entry, url: absolute(entry.url) }));

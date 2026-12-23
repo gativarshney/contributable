@@ -42,6 +42,7 @@ Contributable measures both and lets you search by them.
 | `/methodology`     | Every definition and where it can be wrong                                     |
 | `/status`          | Freshness, coverage and the last refresh                                       |
 | `/about`           | Why it exists, who built it and what it promises                               |
+| `/sponsor`         | Say thanks with UPI: a QR code, suggested amounts and what support keeps going |
 
 A repository that is not in the index is measured on the spot when you open its page.
 Press `Ctrl K` or `/` anywhere to jump to a page or open a repository. Long pages have a
