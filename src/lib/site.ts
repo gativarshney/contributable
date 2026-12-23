@@ -1,2 +1,16 @@
 /** Where the code lives. Linked from the footer, the home page and the star card. */
 export const REPO_URL = "https://github.com/gativarshney/contributable";
+
+/**
+ * The GoatCounter site code that keeps the long-run visitor totals, or nothing while it
+ * is not set up. The count is private: nothing on the site shows it.
+ */
+const code = (process.env.NEXT_PUBLIC_GOATCOUNTER_CODE ?? "").trim();
+export const GOATCOUNTER_CODE = /^[a-z0-9][a-z0-9-]{0,62}$/i.test(code) ? code : null;
+
+/**
+ * Visitors before GoatCounter started on 23 Dec 2026, from Vercel Web Analytics:
+ * about 2,500 in the launch weeks (from 6 Oct), about 930 from 24 Oct to 22 Nov and
+ * 708 from 23 Nov to 23 Dec. Add this to GoatCounter's total for the count since launch.
+ */
+export const VISITORS_BEFORE_COUNTER = 4_140;

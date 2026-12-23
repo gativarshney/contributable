@@ -23,6 +23,7 @@ const GROUPS: { title: string; links: [label: string, note: string, href: string
       links: [
         ["Check a repo", "Any public GitHub repository", "/check"],
         ["Saved", "Your shortlist, kept current", "/saved"],
+        ["README badge", "For maintainers: show your reply time", "/badge"],
         ["Example report", "A real one: OpenPrinting/cups", "/repo/OpenPrinting/cups"],
       ],
     },
@@ -46,8 +47,21 @@ const GROUPS: { title: string; links: [label: string, note: string, href: string
     },
   ];
 
+/** The same, with the Sponsor page under the project, when it is switched on. */
+const WITH_SPONSOR = GROUPS.map((group) =>
+  group.title === "About the project"
+    ? {
+        ...group,
+        links: [
+          ...group.links,
+          ["Sponsor", "Say thanks with UPI", "/sponsor"] as [string, string, string],
+        ],
+      }
+    : group,
+);
+
 /** The header's menu button and the panel it opens, listing every page. */
-export function Menu() {
+export function Menu({ sponsor = false }: { sponsor?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
 
@@ -113,7 +127,7 @@ export function Menu() {
             aria-label="All pages"
             className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {GROUPS.map((group) => (
+            {(sponsor ? WITH_SPONSOR : GROUPS).map((group) => (
               <div key={group.title}>
                 <h2 className="eyebrow !text-accent">{group.title}</h2>
                 <ul className="mt-4 space-y-1">

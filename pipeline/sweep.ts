@@ -191,8 +191,9 @@ async function main() {
     );
   }
 
-  // Maintainers can ask for a repository or a whole account to be left out. The list
-  // holds "owner" or "owner/name"; anything on it is neither fetched nor published.
+  // Maintainers can ask for a repository or a whole account to be left out, and one
+  // that is gone from GitHub goes here too. The list holds "owner" or "owner/name";
+  // anything on it is neither fetched nor published.
   const optedOut = new Set(
     ((await readJson<string[]>("universe/opt-out.json")) ?? []).map((entry) =>
       entry.toLowerCase(),
@@ -215,6 +216,12 @@ async function main() {
     if (!owner || !name || listed.has(entry.toLowerCase())) continue;
     if (optedOut.has(owner.toLowerCase()) || optedOut.has(entry.toLowerCase())) continue;
     universe.repos.push({ owner, name, programs: [] });
+  }
+
+  // A failed read of something no longer in the universe has nothing left to retry.
+  const wanted = new Set(universe.repos.map((repo) => idOf(repo).toLowerCase()));
+  for (const id of Object.keys(failures)) {
+    if (!wanted.has(id)) delete failures[id];
   }
 
   // Stored results written under older rules are re-read now, not when they fall due.
