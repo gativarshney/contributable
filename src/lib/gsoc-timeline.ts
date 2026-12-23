@@ -1,8 +1,4 @@
-/**
- * The next Google Summer of Code, step by step. Until Google publishes the official
- * calendar, the dates follow the 2026 programme, which has kept the same shape for
- * years. When the official dates are out, set `official` and replace the dates.
- */
+/** Official dates for Google Summer of Code 2027. */
 export const NEXT_GSOC = {
   year: 2027,
   official: true,
