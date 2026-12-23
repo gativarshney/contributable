@@ -41,7 +41,8 @@ export function StarNudge() {
     setOpen(false);
   };
 
-  if (!open) return null;
+  // The card would cover the pay buttons on Sponsor and the line to copy on Badge.
+  if (!open || pathname === "/sponsor" || pathname === "/badge") return null;
   return (
     <aside
       aria-label="Star Contributable on GitHub"

@@ -805,7 +805,11 @@ export default async function RepoPage({ params }: Props) {
             <h3 className="font-medium">For maintainers: a README badge</h3>
             <p className="text-ink-2 mt-1 text-sm">
               Shows newcomers how quickly this project answers and how often it merges.
-              Paste the line into your README; the badge updates with the index.
+              Paste the line into your README; the badge updates with the index.{" "}
+              <Link href={`/badge?repo=${id}`} className="text-accent hover:underline">
+                More badges, shapes and a stats card
+              </Link>
+              .
             </p>
             <div className="mt-4 space-y-4">
               {(["reply", "merge"] as const).map((metric) => {
