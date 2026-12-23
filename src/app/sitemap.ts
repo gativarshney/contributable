@@ -12,6 +12,7 @@ const STATIC = [
   "/issues",
   "/match",
   "/check",
+  "/badge",
   "/compare",
   "/start",
   "/guide",

@@ -43,6 +43,7 @@ Contributable measures both and lets you search by them.
 | `/status`          | Freshness, coverage and the last refresh                                       |
 | `/about`           | Why it exists, who built it and what it promises                               |
 | `/sponsor`         | Say thanks with UPI: a QR code, suggested amounts and what support keeps going |
+| `/badge`           | For maintainers: README badges and a stats card, with the line to paste        |
 
 A repository that is not in the index is measured on the spot when you open its page.
 Press `Ctrl K` or `/` anywhere to jump to a page or open a repository. Long pages have a
@@ -125,20 +126,25 @@ hourly allowance five times) and `SWEEP_HASH_KEY` (the key for author hashes).
 Every published file is on the
 [`data` branch](https://github.com/gativarshney/contributable/tree/data) under CC BY 4.0.
 
-| Endpoint                            | Returns                                        |
-| ----------------------------------- | ---------------------------------------------- |
-| `GET /api/v1/repos`                 | The index; same filters and sorting as Explore |
-| `GET /api/v1/repos/{owner}/{name}`  | Everything on one repo page                    |
-| `GET /api/v1/status`                | Freshness and coverage                         |
-| `GET /api/v1/orgs`                  | Every GSoC organisation as name and slug       |
-| `GET /api/v1/saved?ids=`            | Index rows for a list of repositories          |
-| `GET /badge/{owner}/{name}?metric=` | README badge, `reply` or `merge`               |
-| `GET /feed/repo/{owner}/{name}`     | Atom feed of a repository's available issues   |
-| `GET /feed/issues?lang=&fw=&q=`     | Atom feed for a saved issue search             |
+| Endpoint                                  | Returns                                                  |
+| ----------------------------------------- | -------------------------------------------------------- |
+| `GET /api/v1/repos`                       | The index; same filters and sorting as Explore           |
+| `GET /api/v1/repos/{owner}/{name}`        | Everything on one repo page                              |
+| `GET /api/v1/status`                      | Freshness and coverage                                   |
+| `GET /api/v1/orgs`                        | Every GSoC organisation as name and slug                 |
+| `GET /api/v1/saved?ids=`                  | Index rows for a list of repositories                    |
+| `GET /badge/{owner}/{name}?metric=`       | README badge: `reply`, `merge`, `first-timers`, `issues` |
+| `GET /badge/{owner}/{name}/card`          | README stats card, `?theme=dark` or `light`              |
+| `GET /badge/{owner}/{name}/{metric}.json` | The same figure for a shields.io endpoint badge          |
+| `GET /feed/repo/{owner}/{name}`           | Atom feed of a repository's available issues             |
+| `GET /feed/issues?lang=&fw=&q=`           | Atom feed for a saved issue search                       |
 
 ## For maintainers
 
-Add a badge to your README from the "Badge and feed" section of your repo page. If you
+Show newcomers how your project treats them: the [badge page](https://contributable.vercel.app/badge)
+makes README badges (first reply, outside PRs merged, first-timer PRs merged, free first
+issues) and a stats card in dark or light, with the line to paste as Markdown, HTML,
+reStructuredText or AsciiDoc. If you
 would rather not be listed, open an
 [opt-out request](https://github.com/gativarshney/contributable/issues/new?template=opt_out.md);
 the repository is removed at the next refresh.

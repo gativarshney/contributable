@@ -44,6 +44,7 @@ const COLUMNS: { title: string; links: [label: string, href: string][] }[] = [
       ["Check a repo", "/check"],
       ["Example report", "/repo/OpenPrinting/cups"],
       ["Saved", "/saved"],
+      ["README badge", "/badge"],
     ],
   },
   {
