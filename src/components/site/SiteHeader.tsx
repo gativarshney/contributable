@@ -45,12 +45,12 @@ export function SiteHeader() {
                   href="/sponsor"
                   aria-label="Sponsor Contributable"
                   title="Sponsor"
-                  // A heart alone on phones and beside the full menu; the word joins it where there
-                  // is room.
-                  className="sponsor-pill group inline-flex size-9 shrink-0 items-center justify-center gap-2 rounded-full border text-sm font-medium transition-colors sm:w-auto sm:px-3.5 lg:w-9 lg:px-0 2xl:w-auto 2xl:px-3.5"
+                  // A heart alone on phones and where the full menu first appears; the word
+                  // joins it wherever there is room.
+                  className="sponsor-pill group inline-flex size-9 shrink-0 items-center justify-center gap-2 rounded-full border text-sm font-medium transition-colors sm:w-auto sm:px-3.5 lg:w-9 lg:px-0 xl:w-auto xl:px-3.5"
                 >
                   <Heart beat className="size-[18px]" />
-                  <span className="hidden sm:inline lg:hidden 2xl:inline">Sponsor</span>
+                  <span className="hidden sm:inline lg:hidden xl:inline">Sponsor</span>
                 </Link>
               ) : null}
               <ThemeToggle />
@@ -62,11 +62,12 @@ export function SiteHeader() {
                 title="Star on GitHub"
                 // Phones have the toast, the home card and the footer; the bar is full.
                 // The search button is gone from the bar (Ctrl K and the Menu still open
-                // it), which leaves room for a proper GitHub button.
-                className="border-hair-strong bg-bg-2/70 text-ink hover:border-accent/70 hover:bg-accent-soft/40 hidden h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors sm:inline-flex"
+                // it), which leaves room for a proper GitHub button. Between the widths
+                // where "Sponsor" is spelled out and the widest screens it is the mark alone.
+                className="border-hair-strong bg-bg-2/70 text-ink hover:border-accent/70 hover:bg-accent-soft/40 hidden h-9 shrink-0 items-center justify-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors sm:inline-flex xl:w-9 xl:px-0 2xl:w-auto 2xl:px-3.5"
               >
                 <GitHubMark className="size-[17px]" />
-                <span>
+                <span className="xl:hidden 2xl:inline">
                   Star<span className="hidden 2xl:inline"> on GitHub</span>
                 </span>
               </a>
