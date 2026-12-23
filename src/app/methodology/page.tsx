@@ -301,9 +301,9 @@ export default function MethodologyPage() {
         <p className="text-ink-2 max-w-2xl">
           Contributable retrieves only what GitHub already serves publicly for the
           repository you enter. It stores nothing about you, sets no cookies and asks for
-          no credentials. Visits are counted with Vercel Web Analytics, which uses no
-          cookies and keeps no personal data. Each report also documents its own formulas
-          under every metric.
+          no credentials. Visits are counted with Vercel Web Analytics and GoatCounter,
+          which use no cookies and keep no personal data. Each report also documents its
+          own formulas under every metric.
         </p>
         <p className="text-ink-2 mt-4 max-w-2xl">
           Reply timing describes the project, never a person. The weekly pattern pools
