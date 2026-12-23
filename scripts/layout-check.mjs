@@ -28,6 +28,7 @@ const PAGES = [
   "/guide",
   "/saved",
   "/sponsor",
+  "/badge",
 ];
 
 // Runs in the page: elements whose box reaches past the screen, ignoring things that

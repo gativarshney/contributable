@@ -23,6 +23,7 @@ const GROUPS: { title: string; links: [label: string, note: string, href: string
       links: [
         ["Check a repo", "Any public GitHub repository", "/check"],
         ["Saved", "Your shortlist, kept current", "/saved"],
+        ["README badge", "For maintainers: show your reply time", "/badge"],
         ["Example report", "A real one: OpenPrinting/cups", "/repo/OpenPrinting/cups"],
       ],
     },
