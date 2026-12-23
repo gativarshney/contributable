@@ -4,10 +4,13 @@ import { Menu } from "./Menu";
 import { HeaderNav, TabBar } from "./Nav";
 import { SavedLink } from "./Saved";
 import { GitHubMark } from "./GitHubMark";
+import { Heart } from "./Heart";
+import { getSponsor } from "@/lib/sponsor";
 import { REPO_URL } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
+  const sponsor = getSponsor() !== null;
   return (
     <>
       <header className="header-fade sticky top-0 z-40">
@@ -37,6 +40,19 @@ export function SiteHeader() {
             <HeaderNav />
             <div className="flex items-center gap-1.5 justify-self-end sm:gap-2">
               <SavedLink />
+              {sponsor ? (
+                <Link
+                  href="/sponsor"
+                  aria-label="Sponsor Contributable"
+                  title="Sponsor"
+                  // A heart alone on phones and beside the full menu; the word joins it where there
+                  // is room.
+                  className="sponsor-pill group inline-flex size-9 shrink-0 items-center justify-center gap-2 rounded-full border text-sm font-medium transition-colors sm:w-auto sm:px-3.5 lg:w-9 lg:px-0 2xl:w-auto 2xl:px-3.5"
+                >
+                  <Heart beat className="size-[18px]" />
+                  <span className="hidden sm:inline lg:hidden 2xl:inline">Sponsor</span>
+                </Link>
+              ) : null}
               <ThemeToggle />
               <a
                 href={REPO_URL}
@@ -54,7 +70,7 @@ export function SiteHeader() {
                   Star<span className="hidden 2xl:inline"> on GitHub</span>
                 </span>
               </a>
-              <Menu />
+              <Menu sponsor={sponsor} />
             </div>
           </nav>
         </div>

@@ -41,7 +41,8 @@ export function StarNudge() {
     setOpen(false);
   };
 
-  if (!open) return null;
+  // The Sponsor page asks for a star itself, and the card would cover its pay buttons.
+  if (!open || pathname === "/sponsor") return null;
   return (
     <aside
       aria-label="Star Contributable on GitHub"
