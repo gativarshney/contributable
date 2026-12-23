@@ -5,6 +5,8 @@ import { CommandPalette } from "@/components/site/CommandPalette";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { StarNudge } from "@/components/site/StarNudge";
+import { VisitCounter } from "@/components/site/VisitCounter";
+import { GOATCOUNTER_CODE } from "@/lib/site";
 import { SITE_IMAGE } from "@/lib/site-image";
 import "./globals.css";
 
@@ -96,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette />
         <StarNudge />
         <Analytics />
+        {GOATCOUNTER_CODE ? <VisitCounter code={GOATCOUNTER_CODE} /> : null}
       </body>
     </html>
   );
