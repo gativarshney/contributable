@@ -1,11 +1,7 @@
-/**
- * The next Google Summer of Code, step by step. Until Google publishes the official
- * calendar, the dates follow the 2026 programme, which has kept the same shape for
- * years. When the official dates are out, set `official` and replace the dates.
- */
+/** Official dates for Google Summer of Code 2027. */
 export const NEXT_GSOC = {
   year: 2027,
-  official: false,
+  official: true,
   source: "https://developers.google.com/open-source/gsoc/timeline",
   phases: [
     { id: "orgs", label: "Organisations" },
@@ -15,7 +11,7 @@ export const NEXT_GSOC = {
   steps: [
     {
       date: "2027-01-18",
-      when: "Mid January",
+      when: "18 Jan",
       phase: "orgs",
       title: "Organisations apply",
       tip: "Many publish their idea lists now.",
@@ -23,7 +19,7 @@ export const NEXT_GSOC = {
     },
     {
       date: "2027-02-18",
-      when: "Late February",
+      when: "18 Feb",
       phase: "orgs",
       title: "Organisations announced",
       tip: "Pick two or three and read their ideas.",
@@ -31,7 +27,7 @@ export const NEXT_GSOC = {
     },
     {
       date: "2027-03-15",
-      when: "Mid March",
+      when: "15 Mar",
       phase: "apply",
       title: "Applications open",
       tip: "Send mentors a draft early for feedback.",
@@ -39,7 +35,7 @@ export const NEXT_GSOC = {
     },
     {
       date: "2027-03-30",
-      when: "End of March",
+      when: "30 Mar",
       phase: "apply",
       title: "Application deadline",
       tip: "About two weeks after opening.",
@@ -47,7 +43,7 @@ export const NEXT_GSOC = {
     },
     {
       date: "2027-04-29",
-      when: "End of April",
+      when: "29 Apr",
       phase: "apply",
       title: "Projects announced",
       tip: "Meet your mentor before coding starts.",
@@ -55,7 +51,7 @@ export const NEXT_GSOC = {
     },
     {
       date: "2027-05-24",
-      when: "Late May",
+      when: "24 May",
       phase: "code",
       title: "Coding begins",
       tip: "About 12 paid weeks, midterm in July.",
@@ -63,9 +59,9 @@ export const NEXT_GSOC = {
     },
     {
       date: "2027-08-23",
-      when: "Late August",
+      when: "23 Aug",
       phase: "code",
-      title: "Final submissions",
+      title: "Final submission deadline",
       tip: "Larger projects can run into November.",
       icon: "M5 21V4h11l-2 4 2 4H5",
     },

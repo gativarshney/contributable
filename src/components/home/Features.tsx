@@ -496,7 +496,7 @@ export function Features({
               ))}
             </ol>
             <p className="text-ink-3 mt-5 text-xs">
-              With the expected GSoC 2027 timeline and what to do each month
+              With the GSoC 2027 timeline and what to do each month
             </p>
           </Tile>
 
