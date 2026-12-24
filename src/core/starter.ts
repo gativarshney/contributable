@@ -108,7 +108,7 @@ const CLAIM = new RegExp(
 
 /** Whether a comment reads as someone asking for, or announcing, work on the issue. */
 export function isClaimComment(body: string): boolean {
-  return CLAIM.test(body);
+  return CLAIM.test(body.replaceAll("’", "'"));
 }
 
 export type StarterState = "available" | "claimed" | "in-progress" | "stale";
