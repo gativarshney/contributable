@@ -65,11 +65,17 @@ function pick(value: string): string {
 
 /**
  * Accepts the forms people actually paste: full URLs (with or without a scheme, with
- * trailing paths such as /tree/main), SSH remotes, the owner/name shorthand with or
- * without a trailing path, and a whole clone command.
+ * trailing paths such as /tree/main), standalone Markdown links, SSH remotes, the
+ * owner/name shorthand with or without a trailing path, and a whole clone command.
  */
 export function parseRepoInput(input: string): ParseResult {
-  const value = pick(tidy(input)).replace(/^ssh:\/\/(?:git@)?/i, "https://");
+  const markdownTarget = /^\[[^\]\r\n]+\]\((<[^>\s]+>|[^()\s]+)\)$/.exec(
+    input.trim(),
+  )?.[1];
+  const value = pick(tidy(markdownTarget ?? input)).replace(
+    /^ssh:\/\/(?:git@)?/i,
+    "https://",
+  );
   if (!value) return { ok: false, reason: "empty" };
 
   const ssh = /^git@github\.com:([^/\s]+)\/([^/\s]+)/i.exec(value);

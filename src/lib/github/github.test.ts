@@ -31,6 +31,8 @@ describe("parseRepoInput", () => {
     ["vercel / next.js", "vercel", "next.js"],
     ["vercel/next.js.", "vercel", "next.js"],
     ["<https://github.com/vercel/next.js>", "vercel", "next.js"],
+    ["[DaCe](https://github.com/spcl/dace)", "spcl", "dace"],
+    ["[DaCe source](<https://github.com/spcl/dace/tree/main>)", "spcl", "dace"],
     ["m.github.com/vercel/next.js", "vercel", "next.js"],
   ])("accepts %s", (input, owner, name) => {
     expect(parseRepoInput(input)).toEqual({ ok: true, ref: { owner, name } });
@@ -40,6 +42,7 @@ describe("parseRepoInput", () => {
     ["", "empty"],
     ["   ", "empty"],
     ["https://gitlab.com/group/project", "not_github"],
+    ["[Project](https://gitlab.com/group/project)", "not_github"],
     ["https://github.com/vercel", "account"],
     ["https://github.com/", "malformed"],
     ["https://github.com/settings/profile", "malformed"],
