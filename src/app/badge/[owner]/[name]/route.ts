@@ -15,7 +15,8 @@ export async function GET(
   const metric = query.get("metric");
   const style = query.get("style");
   const text = badgeText(
-    await getRepoDetail(owner, name),
+    // A badge that fails to load is a broken image in a README: show "not indexed".
+    await getRepoDetail(owner, name).catch(() => null),
     isBadgeMetric(metric) ? metric : "reply",
   );
   const svg = renderBadge(

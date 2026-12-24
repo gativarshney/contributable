@@ -18,7 +18,7 @@ import { GSOC_ORGS, MIN_ORG_SAMPLE, orgStats, seasonRows } from "@/lib/gsoc/orgs
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

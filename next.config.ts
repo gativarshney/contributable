@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { CDN_SECONDS } from "./src/lib/cache";
 
 const nextConfig: NextConfig = {
   // Titles and descriptions are sent in the page head for every visitor and crawler,
@@ -22,10 +23,10 @@ const nextConfig: NextConfig = {
   async headers() {
     // These pages read the address (a repository, an organisation or filters), so
     // Next.js renders them on every request and marks them uncacheable. Their output
-    // depends only on the address and the data, which is itself cached for 15 minutes,
-    // so Vercel's CDN may keep each address for the same time. Only full page loads
-    // are cached; in-app navigations (the "rsc" requests) are left alone.
-    const cdn = [{ key: "Vercel-CDN-Cache-Control", value: "max-age=900" }];
+    // depends only on the address and the data, which changes four times a day, so
+    // Vercel's CDN may keep each address for three hours. Only full page loads are
+    // cached; in-app navigations (the "rsc" requests) are left alone.
+    const cdn = [{ key: "Vercel-CDN-Cache-Control", value: `max-age=${CDN_SECONDS}` }];
     const pageLoad = [{ type: "header" as const, key: "rsc" }];
     return [
       "/repo/:owner/:name",

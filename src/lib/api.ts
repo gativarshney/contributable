@@ -1,7 +1,18 @@
+import { CDN_CACHE, STATUS_CACHE } from "@/lib/cache";
+
 /** Shared headers for the public, read-only API: open to any origin, cached at the edge. */
 export const API_HEADERS = {
   "access-control-allow-origin": "*",
-  "cache-control": "public, s-maxage=900, stale-while-revalidate=86400",
+  "cache-control": CDN_CACHE,
+};
+
+/**
+ * The same, for answers that can change at any moment: the sweep's status, and "not in
+ * the index", which stops being true the hour a repository is added.
+ */
+export const BRIEF_HEADERS = {
+  ...API_HEADERS,
+  "cache-control": STATUS_CACHE,
 };
 
 export const ATTRIBUTION = {

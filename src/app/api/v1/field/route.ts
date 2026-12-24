@@ -1,6 +1,7 @@
+import { CDN_CACHE } from "@/lib/cache";
 import { getIndex } from "@/lib/data";
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 /**
  * The points of the home page field: every repository with both a reply time and a
@@ -20,8 +21,6 @@ export async function GET() {
     ]);
   return Response.json(
     { generatedAt: index.generatedAt, total: index.rows.length, points },
-    {
-      headers: { "cache-control": "public, s-maxage=900, stale-while-revalidate=86400" },
-    },
+    { headers: { "cache-control": CDN_CACHE } },
   );
 }

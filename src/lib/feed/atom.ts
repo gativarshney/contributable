@@ -1,3 +1,5 @@
+import { CDN_CACHE } from "@/lib/cache";
+
 export interface FeedEntry {
   id: string;
   title: string;
@@ -49,7 +51,7 @@ ${feed.entries
   return new Response(body, {
     headers: {
       "content-type": "application/atom+xml; charset=utf-8",
-      "cache-control": "public, s-maxage=900, stale-while-revalidate=86400",
+      "cache-control": CDN_CACHE,
     },
   });
 }

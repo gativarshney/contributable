@@ -5,6 +5,7 @@ import {
   type RepoDetail,
   type SweepStatus,
 } from "@/core/published";
+import { DATA_SECONDS, MEMORY_SECONDS, STATUS_SECONDS } from "@/lib/cache";
 
 /**
  * The published index lives on the repository's "data" branch. Pages read it through
@@ -15,31 +16,42 @@ const DATA_BASE =
   process.env.DATA_BASE_URL?.trim() ||
   "https://raw.githubusercontent.com/gativarshney/contributable/data";
 
-/** How long a page may serve a copy before checking for a newer snapshot. */
-export const DATA_REVALIDATE_SECONDS = 900;
-
 /**
  * The index and the issue list are read by almost every page, and the index is over a
- * megabyte. A server instance keeps the parsed copy and reuses it while the fetched text
- * is unchanged, so it parses once per snapshot instead of once per request. Callers
- * treat the result as read-only. Per-repository files are too many to keep.
+ * megabyte. A server instance keeps the parsed copy: for a few minutes it answers from
+ * that copy without reading anything, and after that it reads the file again but parses
+ * only if the text changed. Callers treat the result as read-only. Per-repository files
+ * are too many to keep.
+ *
+ * A file that is not there (a repository outside the index) reads as null. A read that
+ * fails is a different thing: answers are cached for hours further out, so a failure
+ * must never be passed on as "empty" or "not indexed". The kept copy is used if there
+ * is one, and otherwise the error is thrown for the caller to decide.
  */
 const SHARED = new Set(["index.json", "issues.json"]);
-const parsed = new Map<string, { text: string; body: unknown }>();
+const parsed = new Map<string, { text: string; body: unknown; at: number }>();
 
-async function read<T extends { v?: number }>(path: string): Promise<T | null> {
+async function read<T extends { v?: number }>(
+  path: string,
+  seconds = DATA_SECONDS,
+): Promise<T | null> {
+  const current = (body: T) => (body.v === PUBLISHED_VERSION ? body : null);
+  const kept = parsed.get(path);
+  if (kept && Date.now() - kept.at < MEMORY_SECONDS * 1000)
+    return current(kept.body as T);
   try {
     const response = await fetch(`${DATA_BASE}/${path}`, {
-      next: { revalidate: DATA_REVALIDATE_SECONDS },
+      next: { revalidate: seconds },
     });
-    if (!response.ok) return null;
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`${path}: ${response.status}`);
     const text = await response.text();
-    const last = parsed.get(path);
-    const body = (last?.text === text ? last.body : JSON.parse(text)) as T;
-    if (SHARED.has(path)) parsed.set(path, { text, body });
-    return body.v === PUBLISHED_VERSION ? body : null;
-  } catch {
-    return null;
+    const body = (kept?.text === text ? kept.body : JSON.parse(text)) as T;
+    if (SHARED.has(path)) parsed.set(path, { text, body, at: Date.now() });
+    return current(body);
+  } catch (error) {
+    if (kept) return current(kept.body as T);
+    throw error;
   }
 }
 
@@ -52,7 +64,7 @@ export interface IndexFile {
 /** Every indexed repository. Empty, never an error, while the index is being built. */
 export async function getIndex(): Promise<IndexFile> {
   return (
-    (await read<IndexFile>("index.json")) ?? {
+    (await read<IndexFile>("index.json").catch(() => null)) ?? {
       v: PUBLISHED_VERSION,
       generatedAt: new Date(0).toISOString(),
       rows: [],
@@ -60,6 +72,10 @@ export async function getIndex(): Promise<IndexFile> {
   );
 }
 
+/**
+ * One repository's figures, or null when it is not in the index. Throws when the file
+ * could not be read, so that a passing failure is not cached as "not indexed".
+ */
 export async function getRepoDetail(
   owner: string,
   name: string,
@@ -70,10 +86,13 @@ export async function getRepoDetail(
 }
 
 export async function getAvailableIssues(): Promise<AvailableIssue[]> {
-  const file = await read<{ v: number; issues: AvailableIssue[] }>("issues.json");
+  const file = await read<{ v: number; issues: AvailableIssue[] }>("issues.json").catch(
+    () => null,
+  );
   return file?.issues ?? [];
 }
 
+/** Read more often than the rest, so the Status page shows a run soon after it ends. */
 export async function getStatus(): Promise<SweepStatus | null> {
-  return read<SweepStatus>("status.json");
+  return read<SweepStatus>("status.json", STATUS_SECONDS).catch(() => null);
 }
