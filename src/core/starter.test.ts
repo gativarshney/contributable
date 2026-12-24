@@ -60,9 +60,12 @@ describe("claim comments", () => {
   it.each([
     "Can I work on this?",
     "I'd like to take this",
+    "I’d love to work on this issue",
     "I would love to work on this issue",
     "Please assign this to me",
     "I'm working on it",
+    "I’m working on it",
+    "I’ll fix this",
     "Is this still available?",
     "/assign",
     "hey!\n.take",
