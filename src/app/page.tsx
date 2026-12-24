@@ -9,7 +9,7 @@ import { facet } from "@/lib/explore/query";
 import { count, date } from "@/lib/format";
 import { GSOC_ORGS } from "@/lib/gsoc/orgs";
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 /** Languages a person would call their stack; markup and build files are left out. */
 const NOT_A_STACK = new Set([

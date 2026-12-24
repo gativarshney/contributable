@@ -35,7 +35,7 @@ import { verdict, verdictLine } from "@/lib/repo/verdict";
 
 type Props = { params: Promise<{ owner: string; name: string }> };
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 const SITE = "https://contributable.vercel.app";
 

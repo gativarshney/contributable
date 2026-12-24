@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sponsor" },
 };
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 /** Suggested amounts; the last choice leaves the amount to the payer's UPI app. */
 const AMOUNTS: [rupees: number | null, label: string][] = [

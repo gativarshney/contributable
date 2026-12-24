@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/badge" },
 };
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 const REASONS: [icon: string, title: string, text: string][] = [
   [

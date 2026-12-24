@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 export default async function AboutPage() {
   const [index, issues] = await Promise.all([getIndex(), getAvailableIssues()]);

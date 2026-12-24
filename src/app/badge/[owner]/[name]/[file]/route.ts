@@ -13,7 +13,8 @@ export async function GET(
   { params }: { params: Promise<{ owner: string; name: string; file: string }> },
 ) {
   const { owner, name, file } = await params;
-  const detail = await getRepoDetail(owner, name);
+  // A badge that fails to load is a broken image in a README: show "not indexed".
+  const detail = await getRepoDetail(owner, name).catch(() => null);
 
   if (file === "card" || file === "card.svg") {
     const theme =
