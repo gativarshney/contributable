@@ -24,7 +24,7 @@ const CLAIM = new RegExp(
   [
     "\\b(?:can|could|may|shall) i (?:work on|take|pick|try|tackle|handle|fix|do|contribute)",
     "\\bi(?:'d| would) (?:like|love) to (?:work on|take|pick|tackle|fix|contribute|give)",
-    "\\bi(?:'m| am) (?:working on|taking|picking|going to work on|on it)",
+    "\\bi(?:'m| am) (?:(?:currently )?working on|taking|picking|going to work on|on it)",
     "\\bi(?:'ll| will) (?:work on|take|pick|fix|tackle|give)",
     "\\b(?:please )?assign (?:this |it )?(?:issue )?to me\\b",
     "\\bassign me\\b",

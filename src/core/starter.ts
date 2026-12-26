@@ -92,7 +92,7 @@ const CLAIM = new RegExp(
   [
     "\\b(?:can|could|may|shall|should) i (?:please )?(?:work on|take|pick|try|tackle|handle|fix|do|contribute|be assigned|get assigned|have)",
     "\\bi(?:'d| would) (?:like|love) to (?:work on|take|pick|tackle|fix|contribute|give|try|be assigned|solve|handle)",
-    "\\bi(?:'m| am) (?:working on|taking|picking|going to work on|on it|interested in (?:working|taking|fixing|solving))",
+    "\\bi(?:'m| am) (?:(?:currently )?working on|taking|picking|going to work on|on it|interested in (?:working|taking|fixing|solving))",
     "\\bi(?:'ll| will) (?:work on|take|pick|fix|tackle|give|try|handle)",
     "\\bi want to (?:work on|take|fix|solve|contribute)",
     "\\b(?:please |kindly )?assign (?:this |it )?(?:issue |one )?to me\\b",

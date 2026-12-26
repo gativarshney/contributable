@@ -65,6 +65,7 @@ describe("claim comments", () => {
     "Please assign this to me",
     "I'm working on it",
     "I’m working on it",
+    "I am currently working on making the template fully editable and reusable.",
     "I’ll fix this",
     "Is this still available?",
     "/assign",
@@ -74,6 +75,7 @@ describe("claim comments", () => {
   it.each([
     "This also happens on Windows.",
     "Thanks for the report, a fix would be welcome.",
+    "I am currently waiting for a fix.",
     "Duplicate of #12",
     "/assign @someone-else",
   ])("ignores %j", (body) => expect(isClaimComment(body)).toBe(false));

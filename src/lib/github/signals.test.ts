@@ -33,6 +33,7 @@ describe("isClaim", () => {
     "I'd like to take this one",
     "please assign this to me",
     "I am working on it, PR soon",
+    "I am currently working on making the template fully editable and reusable.",
     "I'll pick this up",
     "Could I try fixing this?",
   ])("treats %j as asking to take the issue", (text) => {
@@ -42,6 +43,7 @@ describe("isClaim", () => {
   it.each([
     "This also happens on Windows.",
     "Is anyone working on a fix?",
+    "I am currently waiting for a fix.",
     "Thanks, that worked for me.",
     "The maintainers can take their time.",
   ])("does not treat %j as a claim", (text) => {
