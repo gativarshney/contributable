@@ -245,10 +245,6 @@ body {
   mask-composite: intersect;
 }
 
-.star-nudge {
-  animation: rise 0.35s var(--ease-out) both;
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -297,9 +293,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .star-nudge {
-    animation: none;
   }
   .reveal {
     opacity: 1;
@@ -857,6 +850,201 @@ body {
   }
   21% {
     transform: scale(1.14);
+  }
+}
+
+/* Profile links on the About page, each lit in its own two colours (--c1, --c2). */
+.profile-link {
+  border: 1px solid color-mix(in oklch, var(--c2) 35%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--c1) 22%, var(--bg-2)),
+    var(--bg-2) 75%
+  );
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+.profile-icon {
+  background: linear-gradient(
+    135deg,
+    var(--c1),
+    color-mix(in oklch, var(--c1), var(--c2))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 6px 18px -6px var(--c2);
+}
+.profile-link:hover,
+.profile-link:focus-visible {
+  border-color: var(--c2);
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--c2) 14%, transparent),
+    0 18px 40px -20px var(--c2);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .profile-link:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* The article card on the About page: a teal glow with a small skyline along its foot. */
+.story-card {
+  position: relative;
+  border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
+  background:
+    radial-gradient(
+      90% 130% at 100% 100%,
+      color-mix(in oklch, var(--accent) 24%, transparent),
+      transparent 70%
+    ),
+    var(--bg-2);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 9%, transparent);
+  transition:
+    border-color 250ms var(--ease-out),
+    box-shadow 250ms var(--ease-out);
+}
+.story-card:hover,
+.story-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--accent) 18%, transparent),
+    0 24px 60px -28px var(--accent);
+}
+.story-bars {
+  position: absolute;
+  right: 1.75rem;
+  bottom: 0;
+  display: none;
+  width: 34%;
+  height: 72%;
+  align-items: flex-end;
+  gap: 5px;
+}
+@media (min-width: 640px) {
+  .story-bars {
+    display: flex;
+  }
+}
+.story-bars > span {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklch, var(--accent) 12%, transparent),
+    var(--accent)
+  );
+  opacity: 0.75;
+  transform-origin: bottom;
+}
+.story-cta {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-card:hover .story-bars > span,
+  .story-card:focus-visible .story-bars > span {
+    animation: story-ripple 1.6s ease-in-out infinite;
+  }
+}
+@keyframes story-ripple {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: scaleY(0.72);
+  }
+}
+
+/* Star on GitHub, in the footer and floating in the corner of every page: the Sponsor pill
+   in gold. The floating one also casts a shadow on the page under it. */
+:root {
+  --gold: #ffd35c;
+  --gold-2: #f29b1d;
+}
+.star-pill {
+  border: 1px solid color-mix(in oklch, var(--gold-2) 60%, transparent);
+  background: color-mix(in oklch, var(--gold-2) 13%, var(--bg-2));
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--gold-2) 14%, transparent);
+  color: var(--ink);
+  transition:
+    background 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.star-pill-float {
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--gold-2) 14%, transparent),
+    0 12px 30px -12px rgb(0 0 0 / 0.7);
+}
+.star-pill:hover,
+.star-pill:focus-visible {
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: #241700;
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--gold-2) 24%, transparent),
+    0 8px 24px -8px var(--gold-2);
+}
+.star-pill:hover .star-shape,
+.star-pill:focus-visible .star-shape {
+  fill: #241700;
+  stroke: #241700;
+}
+/* The card that closes the home page: gold light from one corner, a large star behind. */
+.star-pill-solid {
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: #241700;
+}
+.star-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--gold-2) 45%, transparent);
+  background:
+    radial-gradient(
+      70% 160% at 100% 100%,
+      color-mix(in oklch, var(--gold-2) 22%, transparent),
+      transparent 70%
+    ),
+    var(--bg-2);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--gold-2) 9%, transparent);
+}
+.star-card-art {
+  position: absolute;
+  right: 1rem;
+  bottom: -4.5rem;
+  width: 16rem;
+  height: 16rem;
+  opacity: 0.12;
+  transform: rotate(-14deg);
+}
+.star-card-icon {
+  border: 1px solid color-mix(in oklch, var(--gold-2) 50%, transparent);
+  background: color-mix(in oklch, var(--gold-2) 16%, var(--bg-2));
+  box-shadow: 0 10px 30px -12px var(--gold-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .twinkle {
+    transform-origin: 50% 52%;
+    animation: twinkle 4s var(--ease-out) infinite;
+  }
+  .star-pill:hover .twinkle {
+    animation-duration: 1.6s;
+  }
+}
+@keyframes twinkle {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scale(1.2) rotate(18deg);
+  }
+  20% {
+    transform: scale(0.96) rotate(-6deg);
   }
 }
 

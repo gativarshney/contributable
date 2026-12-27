@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { GsocMark } from "@/components/data/GsocMark";
-import { REPO_URL } from "@/lib/site";
+import { copyrightYears, REPO_URL } from "@/lib/site";
 import { getSponsor } from "@/lib/sponsor";
 import { Heart } from "./Heart";
 import { Logo } from "./Logo";
-import { Star } from "./StarNudge";
+import { GoldStar } from "./GoldStar";
+import { GsocMark } from "@/components/data/GsocMark";
 
 const ICONS = {
   github:
@@ -108,10 +108,14 @@ export function SiteFooter() {
                 href="https://summerofcode.withgoogle.com/programs/2026/projects/k0bZOR1y"
                 target="_blank"
                 rel="noreferrer"
-                className="border-hair-strong text-ink-2 hover:border-accent hover:text-ink mt-2 flex w-fit items-center gap-2 rounded-full border py-1 pr-3 pl-1.5 text-xs transition-colors"
+                className="border-hair-strong text-ink-2 hover:border-accent hover:text-ink mt-2 flex w-fit items-center gap-2 rounded-full border py-1 pr-4 pl-1.5 text-xs transition-colors"
               >
-                <GsocMark size={18} />
-                Google Summer of Code 2026 · The Linux Foundation
+                <GsocMark size={24} />
+                <span>
+                  <span className="block sm:inline">Google Summer of Code 2026</span>
+                  <span className="hidden sm:inline"> · </span>
+                  <span className="block sm:inline">The Linux Foundation</span>
+                </span>
               </a>
             </div>
           </div>
@@ -149,15 +153,15 @@ export function SiteFooter() {
               href={REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="border-hair-strong text-ink-2 hover:border-accent/60 hover:text-ink mt-5 inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors"
+              className="star-pill mt-5 inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap"
             >
-              <Star className="text-accent size-4" />
+              <GoldStar twinkle className="size-[18px]" />
               Star on GitHub
             </a>
             {sponsor ? (
               <Link
                 href="/sponsor"
-                className="sponsor-pill mt-5 ml-2 inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors"
+                className="sponsor-pill mt-5 ml-4 inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors"
               >
                 <Heart beat className="size-4" />
                 Sponsor
@@ -194,8 +198,8 @@ export function SiteFooter() {
         </div>
 
         <p className="border-hair text-ink-3 mt-8 border-t pt-6 text-xs">
-          © 2026 Gati Varshney. Open source under the GNU AGPL-3.0. Data under CC BY 4.0.
-          An independent project, not affiliated with GitHub or Google.
+          © {copyrightYears()} Gati Varshney. Open source under the GNU AGPL-3.0. Data
+          under CC BY 4.0. An independent project, not affiliated with GitHub or Google.
         </p>
       </div>
     </footer>

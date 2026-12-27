@@ -4,8 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { CommandPalette } from "@/components/site/CommandPalette";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { StarNudge } from "@/components/site/StarNudge";
-import { StoryDot } from "@/components/site/StoryDot";
+import { StarDot } from "@/components/site/StarDot";
 import { VisitCounter } from "@/components/site/VisitCounter";
 import { GOATCOUNTER_CODE } from "@/lib/site";
 import { SITE_IMAGE } from "@/lib/site-image";
@@ -97,8 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <CommandPalette />
-        <StoryDot />
-        <StarNudge />
+        <StarDot />
         <Analytics />
         {GOATCOUNTER_CODE ? <VisitCounter code={GOATCOUNTER_CODE} /> : null}
       </body>

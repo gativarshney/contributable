@@ -1,4 +1,4 @@
-/** Where the code lives. Linked from the footer, the home page and the star card. */
+/** Where the code lives. Linked from the footer, the home page and the star buttons. */
 export const REPO_URL = "https://github.com/gativarshney/contributable";
 
 /**
@@ -15,6 +15,12 @@ export const GOATCOUNTER_CODE = /^[a-z0-9][a-z0-9-]{0,62}$/i.test(code) ? code :
  */
 export const VISITORS_BEFORE_COUNTER = 4_140;
 
-/** The article on what the index shows. Linked from the floating button on every page. */
+/** The article on what the index shows. Linked from the About page. */
 export const STORY_URL =
   "https://medium.com/@gativarshney/i-measured-how-open-source-projects-treat-newcomers-heres-what-i-found-2003428f1434";
+
+/** "2026" in the first year, then "2026-2027" and so on, without anyone editing it. */
+export function copyrightYears(now = new Date()): string {
+  const year = now.getUTCFullYear();
+  return year > 2026 ? `2026-${year}` : "2026";
+}

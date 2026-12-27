@@ -20,10 +20,16 @@ const useSaved = () =>
     .split(",")
     .filter(Boolean);
 
-const Bookmark = ({ filled }: { filled: boolean }) => (
+const Bookmark = ({
+  filled,
+  className = "size-4",
+}: {
+  filled: boolean;
+  className?: string;
+}) => (
   <svg
     viewBox="0 0 24 24"
-    className="size-4"
+    className={className}
     fill={filled ? "currentColor" : "none"}
     stroke="currentColor"
     strokeWidth="1.7"
@@ -57,9 +63,9 @@ export function SavedLink() {
     <Link
       href="/saved"
       aria-label={`Saved repositories${count ? `: ${count}` : ""}`}
-      className="border-hair-strong text-ink-2 hover:text-ink relative hidden size-9 place-items-center rounded-full border transition-colors min-[400px]:grid lg:hidden xl:grid"
+      className="border-hair-strong text-ink hover:border-accent/70 hover:text-accent relative hidden size-9 shrink-0 place-items-center rounded-full border transition-colors min-[400px]:grid sm:size-11 lg:hidden xl:grid"
     >
-      <Bookmark filled={count > 0} />
+      <Bookmark filled={count > 0} className="size-5 sm:size-[22px]" />
       {count > 0 ? (
         <span className="bg-accent text-accent-ink num absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] font-medium">
           {count}

@@ -3,10 +3,8 @@ import { Logo } from "./Logo";
 import { Menu } from "./Menu";
 import { HeaderNav, TabBar } from "./Nav";
 import { SavedLink } from "./Saved";
-import { GitHubMark } from "./GitHubMark";
 import { Heart } from "./Heart";
 import { getSponsor } from "@/lib/sponsor";
-import { REPO_URL } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
@@ -54,23 +52,6 @@ export function SiteHeader() {
                 </Link>
               ) : null}
               <ThemeToggle />
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Star Contributable on GitHub"
-                title="Star on GitHub"
-                // Phones have the toast, the home card and the footer; the bar is full.
-                // The search button is gone from the bar (Ctrl K and the Menu still open
-                // it), which leaves room for a proper GitHub button. Between the widths
-                // where "Sponsor" is spelled out and the widest screens it is the mark alone.
-                className="border-hair-strong bg-bg-2/70 text-ink hover:border-accent/70 hover:bg-accent-soft/40 hidden h-9 shrink-0 items-center justify-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors sm:inline-flex xl:w-9 xl:px-0 2xl:w-auto 2xl:px-3.5"
-              >
-                <GitHubMark className="size-[17px]" />
-                <span className="xl:hidden 2xl:inline">
-                  Star<span className="hidden 2xl:inline"> on GitHub</span>
-                </span>
-              </a>
               <Menu sponsor={sponsor} />
             </div>
           </nav>

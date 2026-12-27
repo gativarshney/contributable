@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Star } from "@/components/site/StarNudge";
+import { GitHubMark } from "@/components/site/GitHubMark";
+import { GoldStar } from "@/components/site/GoldStar";
 import { REPO_URL } from "@/lib/site";
 
 const DOORS = [
@@ -77,22 +78,33 @@ export function Closing() {
           ))}
         </ul>
 
-        <div className="border-accent/40 bg-accent-soft/20 mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl border p-5 md:p-6">
-          <div className="flex min-w-0 items-center gap-4">
+        <div className="star-card mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 rounded-3xl p-6 md:p-8">
+          <span className="star-card-art" aria-hidden="true">
+            <GoldStar className="size-full" />
+          </span>
+          <div className="relative flex min-w-0 items-center gap-4 sm:gap-5">
             <span
-              className="bg-accent-soft text-accent grid size-10 shrink-0 place-items-center rounded-xl"
+              className="star-card-icon grid size-14 shrink-0 place-items-center rounded-2xl"
               aria-hidden="true"
             >
-              <Star className="size-5" />
+              <GoldStar twinkle className="size-8" />
             </span>
             <div className="min-w-0">
-              <p className="font-medium">Contributable is open source</p>
-              <p className="text-ink-2 mt-0.5 text-sm">
+              <p className="display text-[clamp(1.5rem,3.5vw,2.125rem)]">
+                Contributable is <em>open source.</em>
+              </p>
+              <p className="text-ink-2 mt-1.5">
                 Star it on GitHub so it&apos;s one click away next time.
               </p>
             </div>
           </div>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="btn shrink-0">
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="star-pill star-pill-solid relative inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-full px-6 font-medium max-sm:w-full"
+          >
+            <GitHubMark className="size-5" />
             Star on GitHub
           </a>
         </div>
