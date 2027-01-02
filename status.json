@@ -1,0 +1,18 @@
+{
+  "v": 2,
+  "generatedAt": "2027-01-02T07:06:18.179Z",
+  "universe": 1594,
+  "indexed": 1594,
+  "fresh2d": 1589,
+  "fresh7d": 1589,
+  "oldestUpdatedAt": "2026-11-01T13:09:48.314Z",
+  "lastRun": {
+    "startedAt": "2027-01-02T07:06:08.122Z",
+    "finishedAt": "2027-01-02T07:06:18.179Z",
+    "refreshed": 8,
+    "failed": 0,
+    "pointsSpent": 33,
+    "stoppedBy": "done"
+  },
+  "failures": []
+}
